@@ -1,21 +1,17 @@
-class DiningPhilosophers {
+var createCounter = function(init) {
+  let presentCount = init;
 
-    public DiningPhilosophers() {
-        
-    }
+  function increment() {
+    return ++presentCount;
+  }
 
-    // call the run() method of any runnable to execute its code
-    public synchronized void wantsToEat(int philosopher,
-                           Runnable pickLeftFork,
-                           Runnable pickRightFork,
-                           Runnable eat,
-                           Runnable putLeftFork,
-                           Runnable putRightFork) throws InterruptedException {
-        
-        pickRightFork.run();
-        pickLeftFork.run();
-        eat.run();
-        putRightFork.run();
-        putLeftFork.run();
-    }
-}
+  function decrement() {
+      return --presentCount;
+  }
+
+  function reset() {
+      return (presentCount = init);
+  }
+
+  return { increment, decrement, reset };
+};
