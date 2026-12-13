@@ -1,17 +1,6 @@
-var createCounter = function(init) {
-  let presentCount = init;
-
-  function increment() {
-    return ++presentCount;
-  }
-
-  function decrement() {
-      return --presentCount;
-  }
-
-  function reset() {
-      return (presentCount = init);
-  }
-
-  return { increment, decrement, reset };
+var map = function(arr, fn) {
+    for (let i = 0; i < arr.length; ++i) {
+        arr[i] = fn(arr[i], i);
+    }
+    return arr;
 };
