@@ -1,18 +1,26 @@
 /**
  * @param {Function} fn
- * @param {number} t
  * @return {Function}
  */
-var timeLimit = function(fn, t) {
-	return async function(...args) {
-        const originalFnPromise = fn(...args);
+var once = function(fn) {
 
-        const timeoutPromise = new Promise((_, reject) => {
-            setTimeout(() => {
-                reject('Time Limit Exceeded')
-            }, t);
-        })
+  let hasBeenCalled = false;
+  let result;
 
-        return Promise.race([originalFnPromise, timeoutPromise]);
+  return function(...args) {
+    if (!hasBeenCalled) {
+      result = fn(...args);
+      hasBeenCalled = true;
+      return result;
+    } else {
+      return undefined;
     }
+  }
+
 };
+
+let fn = (a,b,c) => (a + b + c);
+let onceFn = once(fn);
+
+console.log(onceFn(1,2,3)); // 6
+console.log(onceFn(2,3,6)); // undefined
