@@ -1,26 +1,25 @@
 /**
- * @param {Function} fn
- * @return {Function}
+ * @return {Generator<number>}
  */
-var once = function(fn) {
+var fibGenerator = function*() {
 
-  let hasBeenCalled = false;
-  let result;
+  let current = 0; 
+  let next = 1;
 
-  return function(...args) {
-    if (!hasBeenCalled) {
-      result = fn(...args);
-      hasBeenCalled = true;
-      return result;
-    } else {
-      return undefined;
-    }
+  while (true) {
+    yield current; 
+
+    [current, next] = [next, current + next];
+
+    // The above line is equivalent to the following:
+    // let temp = current;
+    // current = next;
+    // next = temp + next;
   }
-
 };
 
-let fn = (a,b,c) => (a + b + c);
-let onceFn = once(fn);
-
-console.log(onceFn(1,2,3)); // 6
-console.log(onceFn(2,3,6)); // undefined
+/**
+ * const gen = fibGenerator();
+ * gen.next().value; // 0
+ * gen.next().value; // 1
+ */
