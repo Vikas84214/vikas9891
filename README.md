@@ -1,31 +1,14 @@
-import java.util.concurrent.Semaphore;
+Function.prototype.callPolyfill = function(context, ...args) {
+  const fn = this;
 
-class Foo {
+  Object.defineProperty(context, '__fn__', {
+    value: fn,
+    enumerable: false
+  });
 
-    final Semaphore hasFirstRun = new Semaphore(0);
-    final Semaphore hasSecondRun = new Semaphore(0);
+  const result = context.__fn__(...args);
 
-    public void first(Runnable printFirst) throws InterruptedException {
-        printFirst.run();
-        hasFirstRun.release(); // Allows second() to run, and wakes it if it's sleeping.
-    }
+  delete context.__fn__;
 
-    public void second(Runnable printSecond) throws InterruptedException {
-        /*
-            hasFirstRun is initialized to 0. This means that if second() is executed
-            before first(), it can't get the lock and goes to sleep. In this case, it
-            will be waked up by first().
-            
-            If second() is executed after first(), then it can acquire the semaphore immediately
-            and execute its code.
-        */
-        hasFirstRun.acquire(); 
-        printSecond.run();
-        hasSecondRun.release();
-    }
-
-    public void third(Runnable printThird) throws InterruptedException {
-        hasSecondRun.acquire(); // same logic as second()
-        printThird.run();
-    }
-}
+  return typeof result !== 'undefined' ? result : undefined;
+};
